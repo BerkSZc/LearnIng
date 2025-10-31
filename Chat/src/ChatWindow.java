@@ -115,11 +115,12 @@ public class ChatWindow extends JPanel { // Ana sınıf ChatWindow
         // HTTP client oluştur
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(CHATGPT_API_URL)) // API URL'si
+                .uri(URI.create(System.getenv("CHATGPT_API_URL"))) // API URL'si
                 .header("Content-Type", "application/json") // İçerik tipi
-                .header("Authorization", "Bearer " + API_KEY) // API Anahtarı
+                .header("Authorization", "Bearer " + System.getenv("API_KEY")) // API Anahtarı
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(requestBody))) // POST isteği
                 .build();
+                
 
         // HTTP isteğini gönder ve yanıt al
         HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());

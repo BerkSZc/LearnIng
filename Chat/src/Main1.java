@@ -12,9 +12,13 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+
 // Uygulamanın başlatıldığı ana sınıf
 public class Main1 {
     public static void main(String[] args) {
+
+
+
         // Ana frame (pencere) başlatma
         JFrame frame = new JFrame("LearnIng - Dil Öğrenme Uygulaması");
         frame.setSize(600, 400);
